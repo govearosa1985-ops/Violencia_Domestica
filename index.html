@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infografía: Violencia Doméstica en Darién y Comarca Emberá (Ene–Oct 2026P)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #060b09;
+      --bg-surface: #0c1713;
+      --bg-card: rgba(16, 32, 26, 0.85);
+      --bg-card-alt: rgba(11, 24, 19, 0.95);
+      --border-subtle: rgba(52, 211, 153, 0.18);
+      --border-strong: rgba(52, 211, 153, 0.42);
+      --green-primary: #10b981;
+      --green-bright: #34d399;
+      --green-neon: #6ee7b7;
+      --green-deep: #064e3b;
+      --amber-accent: #fbbf24;
+      --coral-accent: #fb7185;
+      --text-main: #f3faf7;
+      --text-secondary: #a7c4b8;
+      --text-muted: #6e8f82;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.18), transparent 34%),
+        radial-gradient(circle at 88% 22%, rgba(6, 78, 59, 0.35), transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.14), transparent 45%),
+        var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 28px 16px 48px;
+      min-height: 100vh;
+    }
+
+    /* Barra superior de herramientas para edición rápida */
+    .toolbar {
+      max-width: 1040px;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(12, 23, 19, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .toolbar-info {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .toolbar-info strong {
+      color: var(--green-bright);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 78, 59, 0.45));
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.35), rgba(6, 78, 59, 0.65));
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #03150e;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #34d399, #10b981);
+    }
+
+    /* Lienzo principal de la infografía */
+    .infographic {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(10, 20, 16, 0.96) 0%, rgba(6, 12, 10, 0.98) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 26px;
+      padding: 36px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(110, 231, 183, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .infographic::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #059669, #34d399, #6ee7b7, #10b981);
+    }
+
+    /* Encabezado */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 26px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--green-neon);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-bright);
+      box-shadow: 0 0 10px var(--green-bright);
+    }
+
+    .period-tag {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 25%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 840px;
+    }
+
+    /* Títulos de sección */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--green-bright);
+      margin: 28px 0 14px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border-strong), transparent);
+    }
+
+    /* Tarjetas KPI principales */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px;
+      position: relative;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .kpi-card.highlight {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.2), rgba(10, 25, 19, 0.92));
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.05;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value.down {
+      color: var(--green-neon);
+    }
+
+    .kpi-foot {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Grid de 2 columnas para Territorio y Distritos */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      color: #ffffff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Comparativa Territorial */
+    .territory-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .territory-box {
+      background: rgba(6, 13, 10, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .territory-box.darien {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.16), rgba(6, 13, 10, 0.85));
+    }
+
+    .territory-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .territory-stat {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .delta-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .delta-down {
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--green-bright);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .callout-box {
+      background: rgba(16, 185, 129, 0.12);
+      border-left: 4px solid var(--green-bright);
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .callout-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .callout-box strong {
+      color: var(--green-neon);
+      font-size: 1rem;
+    }
+
+    /* Tipos de violencia (Tríptico SIEC) */
+    .types-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .type-card {
+      background: rgba(6, 13, 10, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .type-card h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--green-bright);
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .type-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Barras horizontales de Distritos y Corregimientos */
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar-item {
+      display: grid;
+      grid-template-columns: 155px 1fr 42px;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+
+    .bar-label {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .bar-track {
+      height: 11px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #059669, #34d399);
+    }
+
+    .bar-fill.secondary {
+      background: linear-gradient(90deg, #047857, #6ee7b7);
+    }
+
+    .bar-val {
+      text-align: right;
+      font-weight: 700;
+      color: var(--green-bright);
+    }
+
+    .sub-divider {
+      margin: 18px 0 12px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-subtle);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    /* Perspectiva MINSA (Entrevista Lic. Joaquín Jiménez) */
+    .minsa-banner {
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.55), rgba(11, 24, 19, 0.95));
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .minsa-banner h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.1rem;
+      color: #ffffff;
+    }
+
+    .minsa-banner p {
+      font-size: 0.88rem;
+      color: var(--green-neon);
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .insight-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .insight-list li {
+      background: rgba(6, 13, 10, 0.65);
+      border: 1px solid rgba(52, 211, 153, 0.14);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .insight-list li strong {
+      display: block;
+      color: var(--green-bright);
+      font-size: 0.88rem;
+      margin-bottom: 2px;
+    }
+
+    /* Ruta de atención y líneas de ayuda */
+    .route-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .step-card {
+      background: rgba(6, 13, 10, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--green-primary);
+      color: #03150e;
+      font-weight: 800;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+
+    .step-card h4 {
+      font-size: 0.9rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .step-card p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .hotlines {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .hotline-box {
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.22), rgba(6, 13, 10, 0.9));
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .hotline-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--green-neon);
+      line-height: 1.1;
+    }
+
+    .hotline-desc {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Conclusión y pie */
+    .conclusion-box {
+      margin-top: 22px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(6, 78, 59, 0.25));
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .conclusion-box h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--green-neon);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .conclusion-box p {
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    .footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Estilo visual cuando se activa edición en vivo */
+    [contenteditable="true"] {
+      outline: 1px dashed rgba(110, 231, 183, 0.55);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col, .three-col, .route-grid, .types-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .infographic { padding: 22px 16px; }
+      .kpi-grid, .territory-split, .steps, .hotlines { grid-template-columns: 1fr; }
+      .bar-item { grid-template-columns: 125px 1fr 36px; }
+    }
+
+    @media print {
+      body { background: #060b09; padding: 0; }
+      .toolbar { display: none; }
+      .infographic { border: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de control para corregir textos o imprimir/exportar a PDF -->
+  <div class="toolbar">
+    <div class="toolbar-info">
+      <strong>Modo de edición rápida:</strong> Haz clic en <em>"Editar textos"</em> para corregir cualquier cifra o palabra directamente en pantalla.
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn" id="toggleEditBtn" onclick="toggleEdit()">Editar textos</button>
+      <button class="btn btn-primary" onclick="window.print()">Guardar como PDF / Imprimir</button>
+    </div>
+  </div>
+
+  <main class="infographic" id="infographicCanvas">
+    <!-- ENCABEZADO -->
+    <header class="header">
+      <div class="badge-row">
+        <span class="badge"><span class="badge-dot"></span> Observatorio Territorial · SIEC &amp; MINSA</span>
+        <span class="period-tag">Período: Enero – Octubre 2026 (P) vs. 2025</span>
+      </div>
+      <h1>Violencia Doméstica en Darién y Comarcas</h1>
+      <p class="subtitle">
+        Análisis estadístico actualizado del Tríptico SIEC (enero–octubre 2026 preliminar) y perspectivas de prevención, factores de riesgo y ruta de atención desde los servicios de salud pública.
+      </p>
+    </header>
+
+    <!-- BLOQUE 1: INDICADORES CLAVE (TRÍPTICO SIEC ENE–OCT 2026(P)) -->
+    <div class="section-title">01 · Panorama Estadístico General (Ene–Oct 2026(P))</div>
+    <section class="kpi-grid">
+      <article class="kpi-card highlight">
+        <div class="kpi-label">Denuncias Registradas</div>
+        <div class="kpi-value">238</div>
+        <div class="kpi-foot">Total acumulado ene–oct 2026 (P)</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Variación Interanual</div>
+        <div class="kpi-value down">-2.9%</div>
+        <div class="kpi-foot">Disminución respecto a ene–oct 2025</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Tasa de Incidencia</div>
+        <div class="kpi-value">41</div>
+        <div class="kpi-foot">Por cada 10,000 habitantes</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Peso Nacional (Darién)</div>
+        <div class="kpi-value">1.7%</div>
+        <div class="kpi-foot">De las denuncias registradas a nivel nacional</div>
+      </article>
+    </section>
+
+    <!-- FORMAS DE VIOLENCIA (TRÍPTICO SIEC) -->
+    <div class="section-title">02 · Formas de Violencia Doméstica</div>
+    <section class="types-grid">
+      <div class="type-card">
+        <h4>Física</h4>
+        <p>Golpes, empujones o cualquier daño corporal.</p>
+      </div>
+      <div class="type-card">
+        <h4>Psicológica</h4>
+        <p>Humillaciones, amenazas, aislamiento o intimidación.</p>
+      </div>
+      <div class="type-card">
+        <h4>Sexual</h4>
+        <p>Actos o contactos sin consentimiento.</p>
+      </div>
+    </section>
+
+    <!-- BLOQUE 3: DISTRIBUCIÓN TERRITORIAL, DISTRITOS Y CORREGIMIENTOS -->
+    <div class="section-title">03 · Concentración Territorial y Geográfica</div>
+    <section class="two-col">
+      <!-- Columna izquierda: Provincia vs Comarca -->
+      <div class="card">
+        <h3>Comparativa por Territorio</h3>
+        <div class="territory-split">
+          <div class="territory-box darien">
+            <div class="territory-name">Provincia de Darién</div>
+            <div class="territory-stat">94%</div>
+            <div class="kpi-foot">de denuncias (ene–oct 2026)</div>
+            <span class="delta-pill delta-down">-0.4% vs. 2025</span>
+          </div>
+          <div class="territory-box">
+            <div class="territory-name">Comarca Emberá</div>
+            <div class="territory-stat">6%</div>
+            <div class="kpi-foot">de denuncias (ene–oct 2026)</div>
+            <span class="delta-pill delta-down">-28.6% vs. 2025</span>
+          </div>
+        </div>
+        <div class="callout-box">
+          <strong>81% de concentración distrital (80.7%):</strong> Los distritos de <strong>Santa Fe (100)</strong> y <strong>Pinogana (92)</strong> concentran la mayor parte de las denuncias, frente al <strong>19%</strong> de otros distritos.
+        </div>
+        <div class="callout-box">
+          <strong>Alcance nacional:</strong> La provincia de Darién representa el <strong>1.7%</strong> de las denuncias registradas a nivel nacional.
+        </div>
+      </div>
+
+      <!-- Columna derecha: Distritos y Top Corregimientos -->
+      <div class="card">
+        <h3>Denuncias por Distrito y Focos Críticos (2026(P))</h3>
+        <div class="bar-list">
+          <div class="bar-item">
+            <span class="bar-label">Santa Fe</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+            <span class="bar-val">100</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">Pinogana</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div>
+            <span class="bar-val">92</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">Chepigana</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 31%;"></div></div>
+            <span class="bar-val">31</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">Cémaco</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 13%;"></div></div>
+            <span class="bar-val">13</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">Sambú</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 3%;"></div></div>
+            <span class="bar-val">1</span>
+          </div>
+        </div>
+
+        <div class="sub-divider">Corregimientos con Mayor Incidencia (Ene–Oct 2026(P))</div>
+        <div class="bar-list">
+          <div class="bar-item">
+            <span class="bar-label">Santa Fe (Cab.)</span>
+            <div class="bar-track"><div class="bar-fill secondary" style="width: 100%;"></div></div>
+            <span class="bar-val">81</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">Metetí</span>
+            <div class="bar-track"><div class="bar-fill secondary" style="width: 74%;"></div></div>
+            <span class="bar-val">60</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">Yaviza</span>
+            <div class="bar-track"><div class="bar-fill secondary" style="width: 32.1%;"></div></div>
+            <span class="bar-val">26</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">La Palma (Cab.)</span>
+            <div class="bar-track"><div class="bar-fill secondary" style="width: 16%;"></div></div>
+            <span class="bar-val">13</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">Agua Fría</span>
+            <div class="bar-track"><div class="bar-fill secondary" style="width: 12.3%;"></div></div>
+            <span class="bar-val">10</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 4: PERSPECTIVA DE SALUD PÚBLICA (MINSA) — SIN MODIFICAR -->
+    <div class="section-title">04 · Perspectiva desde la Atención en Salud (MINSA)</div>
+    <div class="minsa-banner">
+      <div>
+        <h3>"La violencia también se previene desde la salud"</h3>
+        <p>Aportes clínicos y comunitarios · Lic. Joaquín Jiménez, Trabajador Social (Provincia de Darién)</p>
+      </div>
+      <span class="period-tag">Enfoque Preventivo y Comunitario</span>
+    </div>
+
+    <section class="three-col">
+      <!-- Causas -->
+      <div class="card">
+        <h3>3 Causas Principales</h3>
+        <ul class="insight-list">
+          <li>
+            <strong>Patrones autoritarios y machistas</strong>
+            Normalización de gritos, control de pareja y castigo físico como método de crianza.
+          </li>
+          <li>
+            <strong>Precariedad y estrés económico</strong>
+            Desempleo, inestabilidad de ingresos, dificultades de transporte y sobrecarga de cuidados.
+          </li>
+          <li>
+            <strong>Consumo problemático de alcohol</strong>
+            Actúa como detonante y agravante frecuente en fines de semana, quincenas y festividades.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Grupos Vulnerables -->
+      <div class="card">
+        <h3>Grupos Más Vulnerables</h3>
+        <ul class="insight-list">
+          <li>
+            <strong>Niños, niñas y adolescentes</strong>
+            Negligencia, castigo físico, control/ciberacoso en noviazgos y riesgo de embarazo adolescente.
+          </li>
+          <li>
+            <strong>Mujeres adultas (18–45 años)</strong>
+            Violencia psicológica y económica previa a la física; barreras por dependencia y temor.
+          </li>
+          <li>
+            <strong>Adultos mayores</strong>
+            Abandono afectivo o de cuidados y maltrato económico (uso indebido de pensiones o bienes).
+          </li>
+        </ul>
+      </div>
+
+      <!-- Barreras y Brechas -->
+      <div class="card">
+        <h3>Barreras y Necesidades</h3>
+        <ul class="insight-list">
+          <li>
+            <strong>Acceso geográfico e idiomático</strong>
+            Largos traslados por ríos o caminos, costos de transporte y barreras culturales en zonas apartadas.
+          </li>
+          <li>
+            <strong>Silencio y subregistro</strong>
+            Miedo a represalias, culpa, desconfianza en trámites y estigma social (incluyendo hombres).
+          </li>
+          <li>
+            <strong>Fortalecimiento institucional</strong>
+            Más equipos multidisciplinarios, espacios confidenciales de atención y redes/albergues de acogida.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BLOQUE 5: RUTA DE ATENCIÓN Y LÍNEAS DE AYUDA -->
+    <div class="section-title">05 · Ruta de Atención Integral y Líneas de Apoyo</div>
+    <section class="route-grid">
+      <div class="card">
+        <h3>Ruta Hospitalaria e Interinstitucional</h3>
+        <div class="steps">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h4>Atención Médica</h4>
+            <p>Estabilización física, privacidad, documentación clínica y cero revictimización.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h4>Trabajo Social</h4>
+            <p>Evaluación de riesgo, contención emocional, orientación de derechos e informe social.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h4>Articulación</h4>
+            <p>Referencia a Ministerio Público, Ministerio de la Mujer, Casas de Justicia Comunitaria de Paz , SENNIAF y Servicio Nacional De Frontera.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Líneas Gratuitas de Ayuda Urgente</h3>
+        <div class="hotlines">
+          <div class="hotline-box">
+            <div class="hotline-num">911</div>
+            <div class="hotline-desc">Emergencias policiales y médicas</div>
+          </div>
+          <div class="hotline-box">
+            <div class="hotline-num">147</div>
+            <div class="hotline-desc">Apoyo emocional y salud mental</div>
+          </div>
+          <div class="hotline-box">
+            <div class="hotline-num">182</div>
+            <div class="hotline-desc">Orientación INAMU (Violencia de género)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCLUSIÓN -->
+    <section class="conclusion-box">
+      <h4>Conclusión y Llamado a la Acción</h4>
+      <p>
+        En el período de enero a octubre de 2026 se registró una ligera disminución del <strong>-2.9%</strong> respecto a 2025, pero <strong>Santa Fe y Pinogana</strong> concentran el <strong>80.7% (81%)</strong> de las denuncias. Es prioritario fortalecer la prevención, la atención y el seguimiento a las víctimas para reducir este delito.
+      </p>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+      <span><strong>Fuentes:</strong> Departamento de Estadísticas - SIEC con información del Ministerio Público (2026(P): Cifras Preliminares al mes de octubre) · Tel. 516-2933 / 516-2938 · @SIECPANAMAOFICIAL · Entrevista MINSA Darién.</span>
+      <span>https://siec.minseg.gob.pa</span>
+    </footer>
+  </main>
+
+  <script>
+    let editing = false;
+    function toggleEdit() {
+      editing = !editing;
+      const canvas = document.getElementById('infographicCanvas');
+      const btn = document.getElementById('toggleEditBtn');
+      const editableTags = canvas.querySelectorAll('h1, h3, h4, p, span, div.kpi-value, div.kpi-label, div.kpi-foot, div.territory-stat, div.callout-box, li');
+
+      editableTags.forEach(el => {
+        if (el.children.length === 0 || el.tagName === 'LI' || el.tagName === 'P' || el.classList.contains('callout-box')) {
+          el.setAttribute('contenteditable', editing ? 'true' : 'false');
+        }
+      });
+
+      btn.textContent = editing ? 'Finalizar edición' : 'Editar textos';
+      btn.style.borderColor = editing ? '#fbbf24' : '';
+    }
+  </script>
+</body>
+</html>
